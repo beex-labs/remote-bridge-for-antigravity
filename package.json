@@ -1,0 +1,129 @@
+{
+  "name": "remote-bridge-for-antigravity",
+  "displayName": "Remote Bridge for Antigravity",
+  "description": "One-click silent Remote Control bridge in VS Code for shared Google Antigravity App / VS Code sessions, with offline QR code & official direct link.",
+  "version": "1.0.0",
+  "publisher": "beex-labs",
+  "license": "MIT",
+  "icon": "media/logo.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/beex-labs/remote-bridge-for-antigravity.git"
+  },
+  "homepage": "https://github.com/beex-labs/remote-bridge-for-antigravity#readme",
+  "bugs": {
+    "url": "https://github.com/beex-labs/remote-bridge-for-antigravity/issues"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "antigravity",
+    "remote-control",
+    "remote-bridge",
+    "qrcode",
+    "gemini",
+    "beex-labs"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "antigravity-remote-sidebar",
+          "title": "AGY Remote",
+          "icon": "media/coffee-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "antigravity-remote-sidebar": [
+        {
+          "type": "webview",
+          "id": "antigravityRemote.sidebarView",
+          "name": "Remote Bridge"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "antigravityRemote.openPanel",
+        "title": "Open Remote Bridge Panel (QR & Controls)",
+        "category": "Remote Bridge for Antigravity"
+      },
+      {
+        "command": "antigravityRemote.enableAndStart",
+        "title": "Enable & Start Remote Control",
+        "category": "Remote Bridge for Antigravity"
+      },
+      {
+        "command": "antigravityRemote.disableRemote",
+        "title": "Disable Remote Control",
+        "category": "Remote Bridge for Antigravity"
+      },
+      {
+        "command": "antigravityRemote.stopService",
+        "title": "Stop Headless Remote Service",
+        "category": "Remote Bridge for Antigravity"
+      },
+      {
+        "command": "antigravityRemote.refreshStatus",
+        "title": "Refresh Status",
+        "category": "Remote Bridge for Antigravity"
+      },
+      {
+        "command": "antigravityRemote.copyLink",
+        "title": "Copy Remote Link",
+        "category": "Remote Bridge for Antigravity"
+      },
+      {
+        "command": "antigravityRemote.openDashboard",
+        "title": "Open Remote Link in Browser",
+        "category": "Remote Bridge for Antigravity"
+      }
+    ],
+    "configuration": {
+      "title": "Remote Bridge for Antigravity",
+      "properties": {
+        "antigravityRemote.languageServerPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to Antigravity language_server executable (leave empty to auto-detect)."
+        },
+        "antigravityRemote.accountEmail": {
+          "type": "string",
+          "default": "",
+          "description": "Optional Google account email used in AccountChooser direct links (leave empty to auto-detect from local logs)."
+        },
+        "antigravityRemote.autoRefreshSeconds": {
+          "type": "number",
+          "default": 10,
+          "minimum": 0,
+          "description": "Interval in seconds to poll Remote Control status (0 disables auto-polling)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "typecheck": "tsc --noEmit",
+    "package": "npm run build && npx @vscode/vsce package --no-dependencies"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/qrcode": "^1.5.5",
+    "@types/vscode": "^1.80.0",
+    "esbuild": "^0.24.2",
+    "typescript": "^5.7.3"
+  }
+}

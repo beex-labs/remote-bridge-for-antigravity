@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Build & packaging artifacts
+dist/
+out/
+*.vsix
+*.vsixmanifest
+*.map
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local editor / env overrides
+.env
+.env.*
+.vscode-test/
